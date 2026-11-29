@@ -8,7 +8,7 @@ from anthropic import Anthropic
 
 from .common.config import MODEL_FAST
 from .common.db import db
-from .common.runlog import PipelineRun
+from .common.runlog import BudgetExceeded, PipelineRun
 from .common.scrub import scrub_names
 
 client = Anthropic()
@@ -23,18 +23,30 @@ def main(limit: int):
     with PipelineRun("translate") as run:
         for r in rows:
             run.items_in += 1
-            src, _ = scrub_names(r["summary"])
-            msg = client.messages.create(
-                model=MODEL_FAST,
-                max_tokens=200,
-                system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
-                messages=[{"role": "user", "content": src}],
-            )
-            run.ai("translate", MODEL_FAST, msg.usage)
-            es, _ = scrub_names("".join(b.text for b in msg.content if b.type == "text").strip())
-            if es:
-                db().table("ap_events").update({"summary_es": es}).eq("id", r["id"]).execute()
-                run.items_out += 1
+            text = (r["summary"] or "").strip()
+            if not text:
+                print(f"translate: skipping event {r['id']} (empty summary)")
+                continue
+            try:
+                src, _ = scrub_names(text)
+                if not src.strip():
+                    print(f"translate: skipping event {r['id']} (empty summary after scrub)")
+                    continue
+                msg = client.messages.create(
+                    model=MODEL_FAST,
+                    max_tokens=200,
+                    system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
+                    messages=[{"role": "user", "content": src}],
+                )
+                run.ai("translate", MODEL_FAST, msg.usage)
+                es, _ = scrub_names("".join(b.text for b in msg.content if b.type == "text").strip())
+                if es:
+                    db().table("ap_events").update({"summary_es": es}).eq("id", r["id"]).execute()
+                    run.items_out += 1
+            except BudgetExceeded:
+                raise
+            except Exception as e:
+                print(f"translate: event {r['id']} failed, continuing: {e}")
 
 
 if __name__ == "__main__":
