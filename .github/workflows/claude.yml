@@ -14,9 +14,9 @@
 #      (Settings -> Secrets and variables -> Actions -> New repository secret).
 #   3. Commit this file as .github/workflows/claude.yml on the default branch.
 #
-# Only people with write access to the repo can trigger it (the action checks). Issues opened
-# by the console use GITHUB_CONTENT_TOKEN, which must therefore be the owner's own fine-grained
-# personal access token (not a bot/app token — bots are ignored by default).
+# Only people with write access to the repo can trigger it (the action checks). The action ignores
+# bots unless they're listed in `allowed_bots`; that line below allows exactly one bot, the studio's
+# own GitHub App (Sky High Studio), so console change requests and auto-fix issues it opens run.
 #
 # Inputs checked against anthropics/claude-code-action@v1's action.yml and docs (2026-09):
 # claude_code_oauth_token, trigger_phrase (default "@claude"), claude_args. By default the action
@@ -69,6 +69,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           trigger_phrase: "@claude"
+          allowed_bots: "sky-high-studio[bot]"
           claude_args: |
             --max-turns 60
             --allowedTools "Bash(npm ci),Bash(npm install),Bash(npm run build),Bash(npm run lint),Bash(npx tsc:*),Bash(git:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr list:*)"
