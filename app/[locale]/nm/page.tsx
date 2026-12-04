@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Header } from "@/components/ui/Header";
 import { siteConfig } from "@/site.config";
+import { Faq } from "@/components/Faq";
 
 export const revalidate = 3600;
 
@@ -38,6 +39,7 @@ export default async function AreasIndex({ params }: { params: Promise<{ locale:
             </li>
           ))}
         </ul>
+        <Faq locale={locale} />
       </main>
     </div>
   );
