@@ -29,10 +29,13 @@
 # so no runner, no Claude key and no minutes are used. The action's own write-access check stays
 # as the second lock.
 #
-# The Claude key stays out of build commands (audit F016): CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 makes
-# Claude Code strip Anthropic, cloud and GitHub Actions secrets from the environment of every
-# command it runs (npm install, npm run build...), so a package's install script or a build step
-# can't read CLAUDE_CODE_OAUTH_TOKEN. Documented in claude-code-action's docs/security.md.
+# Secret stripping is off on purpose (CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "0"). On Linux that switch
+# forces every command into Claude Code's sandbox, and the sandbox makes package.json and
+# node_modules/.bin read-only, so `npm install` can't update a package (tested on ubuntu-latest,
+# Dec 2026). Fixing package alerts is this workflow's main job, so it stays off, which is also the
+# action's own default for people with write access. What still protects the key: only trusted
+# people and the studio's app can start a run (above), the GitHub token is revoked when the job
+# ends, and Claude can only run the commands listed in --allowedTools.
 #
 # No `Bash(git:*)` (audit F002): the action creates the claude/ branch and gives Claude its own
 # git add/commit/push wrappers, and its push wrapper only updates that one branch. A raw git
@@ -86,8 +89,8 @@ jobs:
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
         env:
-          # Strip secrets from every command Claude runs (see the note at the top).
-          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
+          # Off on purpose: on Linux it forces a sandbox that blocks npm install (see the note at the top).
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "0"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           trigger_phrase: "@claude"
