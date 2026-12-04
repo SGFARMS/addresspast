@@ -185,6 +185,17 @@
     "aiNote": "Overview written by AI from the totals above. It never sees individual records.",
     "naturalExcluded": "Natural-cause deaths are excluded from these totals."
   },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      { "q": "What is AddressPast?", "a": "AddressPast is a free check for reported deaths and other public records at or near any New Mexico address. Every record shows its sources." },
+      { "q": "Which areas does AddressPast cover?", "a": "The pilot covers Bernalillo and Valencia counties, plus Rio Rancho in Sandoval County. That includes Albuquerque, Belen, Los Lunas and Rio Rancho." },
+      { "q": "Where do the records come from?", "a": "Records come from public news and archives. Historic newspaper scans are courtesy of the Library of Congress, Chronicling America." },
+      { "q": "Does “no records found” mean nothing happened at an address?", "a": "No. Records may be incomplete or wrong, and this is not a legal disclosure. Newspaper coverage from 1964 to 2010 is thin, so missing records don't mean nothing happened." },
+      { "q": "Is the check free?", "a": "Yes. The basic check is free for every address, with sources and match confidence shown on every record." },
+      { "q": "How do I report an error or ask for a record to be removed?", "a": "Use “Report an error or request removal” on the record. If it is about someone close to you and from the last 10 years, we hide it right away while we review. A person reviews each request, usually within a few days." }
+    ]
+  },
   "footer": {
     "pilot": "Pilot: Bernalillo and Valencia counties, New Mexico.",
     "contact": "Contact",

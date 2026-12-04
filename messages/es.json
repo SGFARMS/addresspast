@@ -185,6 +185,17 @@
     "aiNote": "Resumen escrito por IA a partir de los totales. Nunca ve registros individuales.",
     "naturalExcluded": "Las muertes por causas naturales no se incluyen en estos totales."
   },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      { "q": "¿Qué es AddressPast?", "a": "AddressPast es una consulta gratuita de muertes reportadas y otros registros públicos en cualquier dirección de Nuevo México o cerca de ella. Cada registro muestra sus fuentes." },
+      { "q": "¿Qué zonas cubre AddressPast?", "a": "El piloto cubre los condados de Bernalillo y Valencia, además de Rio Rancho en el condado de Sandoval. Incluye Albuquerque, Belen, Los Lunas y Rio Rancho." },
+      { "q": "¿De dónde vienen los registros?", "a": "Los registros provienen de noticias y archivos públicos. Las imágenes de periódicos históricos son cortesía de la Biblioteca del Congreso, Chronicling America." },
+      { "q": "¿“No se encontraron registros” significa que no pasó nada en una dirección?", "a": "No. Los registros pueden estar incompletos o equivocados, y esto no es una divulgación legal. La cobertura de periódicos de 1964 a 2010 es limitada; la falta de registros no significa que no haya pasado nada." },
+      { "q": "¿La consulta es gratuita?", "a": "Sí. La consulta básica es gratuita para cada dirección, y cada registro muestra sus fuentes y su nivel de confianza." },
+      { "q": "¿Cómo informo un error o pido que se elimine un registro?", "a": "Use la opción de informar un error o solicitar eliminación en el registro. Si se trata de alguien cercano a usted y es de los últimos 10 años, lo ocultamos de inmediato mientras lo revisamos. Una persona revisa cada solicitud, normalmente en unos días." }
+    ]
+  },
   "footer": {
     "pilot": "Piloto: condados de Bernalillo y Valencia, Nuevo México.",
     "contact": "Contacto",
